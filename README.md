@@ -84,7 +84,8 @@ repository URL.
 ## Contributing
 
 External tools and internal utilities are added through pull requests. Read
-[CONTRIBUTING.md](./CONTRIBUTING.md) first.
+[CONTRIBUTING.md](./CONTRIBUTING.md) first. Coding agents should start with
+[AGENTS.md](./AGENTS.md).
 
 ## License
 

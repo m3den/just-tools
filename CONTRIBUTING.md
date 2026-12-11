@@ -2,6 +2,8 @@
 
 Thanks for helping make Just Tools useful. All additions go through a pull request.
 
+If you are using a coding agent, point it at [`AGENTS.md`](./AGENTS.md) first.
+
 ## Before you start
 
 - For a new external site or a new internal tool, open a PR with one focused change.
@@ -22,7 +24,7 @@ pnpm build
 External sites are catalog entries that open in a new tab. They do not get an internal page.
 
 1. Add an entry to `src/tools/registry.ts` with `kind: 'external'`.
-2. Provide a unique `slug`, a clear `title`, a one-sentence `description`, 2–3 tags, and the
+2. Provide a unique `slug`, a clear `title`, a one-sentence `description`, 1–3 tags, and the
    canonical `https://` URL.
 3. Use an existing Lucide icon. Add a few searchable `keywords` if the title is not self-explanatory.
 4. Confirm the URL is stable, public, and points to the tool itself, not a marketing page.

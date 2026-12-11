@@ -27,11 +27,14 @@ describe('tool registry', () => {
     }
   });
 
-  it('requires secure external URLs', () => {
+  it('requires secure and unique external URLs', () => {
     const externalTools = tools.filter((tool) => tool.kind === 'external');
+    const urls = externalTools.map((tool) => tool.url);
 
-    for (const tool of externalTools) {
-      expect(tool.url.startsWith('https://')).toBe(true);
+    for (const url of urls) {
+      expect(url.startsWith('https://')).toBe(true);
     }
+
+    expect(new Set(urls).size).toBe(urls.length);
   });
 });

@@ -6,6 +6,7 @@ import { isTagId, TAGS } from '@/tools/tags';
 import { tools } from '@/tools/registry';
 import { Button } from '@/ui/button';
 import { Input } from '@/ui/input';
+import { Kbd } from '@/ui/kbd';
 import { StatePanel } from '@/ui/state-panel';
 import { ToolCard } from './tool-card';
 
@@ -39,7 +40,7 @@ export function CatalogPage() {
           </h1>
           <p className="max-w-2xl text-pretty text-muted-foreground">
             A keyboard-first catalog of utilities that run entirely in your browser. Press{' '}
-            <span className="font-mono text-xs text-foreground">Ctrl/Cmd K</span> and start typing.
+            <Kbd>/</Kbd> or <Kbd>Ctrl/Cmd K</Kbd> and start typing.
           </p>
         </div>
 

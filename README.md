@@ -65,6 +65,10 @@ The registry is converted into a small in-memory Fuse.js index. Fields are weigh
 title, tag labels, tag aliases, description, keywords. Search is metadata-only; tool contents are
 never indexed. `searchTools()` is the seam to replace Fuse.js if the catalog grows much larger.
 
+The command palette opens with `Ctrl/Cmd K` or `/`. The slash shortcut is a fallback for browsers
+and keyboard layouts where Chrome reserves `Ctrl+K` for the address bar. It is ignored while focus
+is inside an input, textarea, select, or contenteditable element.
+
 ## Deployment
 
 The project is ready for Cloudflare Pages:

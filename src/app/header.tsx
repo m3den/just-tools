@@ -32,6 +32,8 @@ export function Header({ onOpenSearch }: { onOpenSearch: () => void }) {
             size="sm"
             onClick={onOpenSearch}
             className="gap-2 text-muted-foreground"
+            title="Search (Ctrl/Cmd K or /)"
+            aria-keyshortcuts="Control+K Meta+K /"
           >
             <Search className="size-4" aria-hidden="true" />
             <span className="hidden sm:inline">Search</span>

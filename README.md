@@ -71,15 +71,13 @@ is inside an input, textarea, select, or contenteditable element.
 
 ## Deployment
 
-The project is ready for Cloudflare Pages:
+The project is deployed to Cloudflare Workers as an assets-only Worker with the `cf` CLI:
 
 - Build command: `pnpm build`
 - Output directory: `dist`
-- SPA fallback: `public/_redirects` rewrites unknown paths to `index.html`
-- Preview deployments are created automatically for pull requests when the repository is connected
-
-Before deploying, replace the placeholder `githubUrl` in `src/config/site.ts` with the real
-repository URL.
+- Deploy command: `cf deploy ./dist` (the Worker name comes from `package.json`)
+- SPA deep links: `public/_redirects` rewrites `/tools/*` to the app shell; other unknown paths
+  return a 404 from Cloudflare, while invalid tool slugs render the app's `NotFoundPage`
 
 ## Contributing
 

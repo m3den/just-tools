@@ -42,18 +42,23 @@ src/
   app/        App shell, routing, header, footer, error boundaries
   ui/         Shared UI primitives and tool layout helpers
   features/   Catalog, search palette, theme
-  tools/      Typed registry, tag vocabulary, and tool implementations
+  tools/      Tool registry (file-discovered), tag vocabulary, and tool implementations
   lib/        Search index, clipboard hook, class-name helper
 ```
 
 ## Adding a tool
 
-Internal tools live in `src/tools/<slug>/` and export a React component as the default export.
-Add one entry to `src/tools/registry.ts` with `kind: 'internal'`, metadata, tags, an icon, and a
-`lazy()` import. The catalog, routes, and command palette all read from that registry.
+Internal tools live in `src/tools/<slug>/` and export a React component as the default export. Each
+folder also has a `tool.ts` default-exporting one `kind: 'internal'` entry with metadata, tags, an
+icon, and a `lazy()` component; the `slug` must match the folder name.
 
-External links use `kind: 'external'` and a `url` instead of a component. They appear in the catalog
+External links live in `src/tools/external/<slug>.ts` and default-export one `kind: 'external'` entry
+with a `url` instead of a component; the `slug` must match the file name. They appear in the catalog
 and palette, open in a new tab, and never get an internal route.
+
+`src/tools/registry.ts` discovers both with `import.meta.glob`, so adding a tool means adding new
+files and never editing a shared list. The catalog, routes, and command palette all read from the
+registry.
 
 Tags come from the controlled vocabulary in `src/tools/tags.ts`. Do not invent tags in a tool entry.
 
